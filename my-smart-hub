@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProTools & Smart Trading Hub - Crafted by SHAIKH SHAHBAZ</title>
+    <!-- Tailwind CSS for Modern UI -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col justify-between">
+
+    <!-- Header / Navbar -->
+    <header class="bg-slate-900 border-b border-slate-800 py-4 px-6 flex justify-between items-center shadow-lg">
+        <div class="flex items-center space-x-2">
+            <i class="fa-solid fa-cube text-indigo-500 text-2xl"></i>
+            <span class="text-xl font-bold tracking-wider text-white">SmartHub <span class="text-indigo-400 text-xs">by SHAIKH SHAHBAZ</span></span>
+        </div>
+        <a href="#trading-section" class="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white px-4 py-2 rounded-lg font-semibold text-sm shadow-md transition">
+            <i class="fa-solid fa-chart-line mr-1"></i> Start Trading ($50 Free)
+        </a>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-4xl w-full mx-auto p-4 sm:p-6 my-6 flex-grow space-y-8">
+
+        <!-- Hero Section -->
+        <section class="text-center space-y-3 bg-gradient-to-b from-slate-900 to-slate-900/50 p-6 rounded-2xl border border-slate-800 shadow-xl">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-white">Free Online Tools & Smart Earning Hub</h1>
+            <p class="text-slate-400 text-sm sm:text-base max-w-xl mx-auto">Use our lightning-fast daily utility tools for free, and explore verified ways to grow your micro-accounts safely.</p>
+        </section>
+
+        <!-- Tool 1: Password Generator -->
+        <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-lg space-y-4">
+            <h2 class="text-xl font-bold flex items-center text-indigo-400">
+                <i class="fa-solid fa-key mr-2"></i> Secure Password Generator
+            </h2>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <input type="text" id="passwordOutput" readonly class="bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 flex-grow text-indigo-300 font-mono text-center sm:text-left focus:outline-none" placeholder="Click generate">
+                <button onclick="generatePassword()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-xl font-semibold transition shadow-md">
+                    Generate
+                </button>
+            </div>
+        </section>
+
+        <!-- Tool 2: QR Code Generator -->
+        <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-lg space-y-4">
+            <h2 class="text-xl font-bold flex items-center text-indigo-400">
+                <i class="fa-solid fa-qrcode mr-2"></i> Instant QR Code Creator
+            </h2>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <input type="text" id="qrText" class="bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 flex-grow text-white focus:outline-none focus:border-indigo-500" placeholder="Enter text or URL to encode...">
+                <button onclick="generateQR()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-xl font-semibold transition shadow-md">
+                    Create QR
+                </button>
+            </div>
+            <div id="qrResult" class="flex justify-center pt-2"></div>
+        </section>
+
+        <!-- Affiliate Monetization Section (Trading Promo) -->
+        <section id="trading-section" class="bg-gradient-to-r from-indigo-900/40 via-purple-900/40 to-slate-900 border border-indigo-500/30 rounded-2xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 opacity-10 text-9xl text-indigo-400 pointer-events-none">
+                <i class="fa-solid fa-coins"></i>
+            </div>
+            <div class="relative z-10 space-y-4">
+                <span class="bg-indigo-500/20 text-indigo-300 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Recommended Broker Partner</span>
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Start Your Micro-Trading Journey With $50</h3>
+                <p class="text-slate-300 text-sm leading-relaxed">
+                    Test the MQL5 Micro-Account Bot we built earlier on a trusted low-spread broker. Fast execution, micro-lots (0.01), and zero deposit fees.
+                </p>
+                <div class="pt-2">
+                    <!-- REPLACE '#' WITH YOUR ACTUAL AFFILIATE LINK -->
+                    <a href="https://www.xmglobal.com/referral?token=tCmRh95IPxe4ufINW9i0tQ" target="_blank" class="inline-flex items-center bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg transition transform hover:-translate-y-0.5">
+                        <i class="fa-solid fa-rocket mr-2"></i> Join & Claim Free Bonus Now
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 border-t border-slate-800 py-6 text-center text-xs text-slate-500">
+        <p>Designed & Developed by <span class="text-indigo-400 font-semibold">SHAIKH SHAHBAZ</span> &copy; 2023-2024. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript for Tools -->
+    <script>
+        // Password Generator Logic
+        function generatePassword() {
+            const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%&*!";
+            let password = "";
+            for (let i = 0; i < 12; i++) {
+                password += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            document.getElementById("passwordOutput").value = password;
+        }
+
+        // QR Code Generator Logic using public API
+        function generateQR() {
+            const text = document.getElementById("qrText").value.trim();
+            const qrContainer = document.getElementById("qrResult");
+            if (!text) {
+                alert("Please enter text or URL for QR code.");
+                return;
+            }
+            qrContainer.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(text)}" alt="QR Code" class="rounded-xl border-2 border-indigo-500/50 p-2 bg-white shadow-md">`;
+        }
+    </script>
+</body>
+</html>
